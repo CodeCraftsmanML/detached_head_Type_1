@@ -1,0 +1,111 @@
+==============================
+DETACHED HEAD – COMPLETE SETUP
+==============================
+
+## STEP 0: CMD SETUP
+
+cd OneDrive\Desktop
+mkdir detached_head_all_concepts
+cd detached_head_all_concepts
+
+mkdir coding testing
+mkdir Type_1
+
+move coding Type_1
+move testing Type_1
+
+cd Type_1
+code .
+
+## STEP 1: INITIAL SETUP (GIT BASH)
+
+touch app.py
+touch .gitignore README.md
+
+git init
+
+## STEP 2: CREATE PROJECT STRUCTURE
+
+mkdir coding
+touch coding/add.py coding/sub.py
+touch coding/**init**.py
+
+## STEP 3: .gitignore
+
+echo **pycache**/ >> .gitignore
+echo *.pyc >> .gitignore
+echo .DS_Store >> .gitignore
+echo Thumbs.db >> .gitignore
+
+## STEP 4: COMMIT-1
+
+git add .
+git commit -m "Commit-1 : Basic Calculator With Add & Subtract Methods"
+
+## STEP 5: CREATE FILES USING LOOP
+
+touch coding/mul coding/true_div coding/floor_div
+
+for f in coding/mul coding/true_div coding/floor_div; do
+mv "$f" "$f.py"
+done
+
+## STEP 6: COMMIT-2
+
+git add .
+git commit -m "Commit-2 : Added Multiplication & Division Methods"
+
+## STEP 7: COMMIT-3 FILES
+
+touch coding/mod.py coding/exp.py
+
+git add .
+git commit -m "commit-3: added Modulus and Exponential Methods"
+
+## STEP 8: VERIFY COMMITS
+
+git log --oneline
+
+## STEP 9: DETACHED HEAD (TYPE 1)
+
+# Move to old commit
+
+git checkout 6c31442
+
+# Verify detached state
+
+git branch
+
+# View old code
+
+cat app.py
+
+# Return to latest
+
+git switch main
+
+# Verify latest code
+
+cat app.py
+
+## IMPORTANT NOTES
+
+* git checkout <commit> → Detached HEAD
+* git switch main → Return to branch
+* No commit in detached → Safe
+* Commit in detached → Can lose work
+
+## PROJECT STRUCTURE
+
+coding/
+├── add.py
+├── sub.py
+├── mul.py
+├── true_div.py
+├── floor_div.py
+├── mod.py
+└── exp.py
+
+app.py
+.gitignore
+README.md
